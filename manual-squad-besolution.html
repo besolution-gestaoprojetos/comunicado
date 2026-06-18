@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual da Squad — Be Solution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f172a; --navy-2:#16233f;
+    --cyan:#48d3ff; --cyan-soft:#e7f7ff; --cyan-line:#bfe9fb;
+    --steel:#0c4b6e; --steel-2:#1a6a8a;
+    --ink:#0f172a; --slate:#475569; --slate-2:#64748b;
+    --paper:#ffffff; --paper-2:#f6f9fc; --line:#e2e8f0; --line-2:#cbd5e1;
+    --soft-shadow:0 12px 34px rgba(15,23,42,.09);
+    --soft-shadow-sm:0 6px 18px rgba(15,23,42,.07);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Mulish',sans-serif;color:var(--ink);background:var(--paper-2);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:980px;margin:0 auto;padding:0 28px;}
+  h1,h2,h3,h4,.display{font-family:'Poppins',sans-serif;}
+  a{color:var(--steel-2);}
+
+  /* HERO */
+  header.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:42px 0 56px;}
+  header.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 80% -10%, rgba(72,211,255,.16), transparent 55%),radial-gradient(80% 70% at -10% 130%, rgba(26,106,138,.28), transparent 60%);}
+  .hero-inner{position:relative;z-index:2;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:46px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Poppins';font-weight:700;font-size:1.35rem;color:#fff;}
+  .logo .mark{width:33px;height:33px;border-radius:9px;background:linear-gradient(140deg,var(--cyan),var(--steel-2));display:grid;place-items:center;font-weight:800;color:var(--navy);font-size:1rem;box-shadow:0 4px 14px rgba(72,211,255,.4);}
+  .logo span{font-weight:500;color:#cdd9ea;}
+  .topbar .doc-tag{font-family:'Poppins';font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#8aa0bf;border:1px solid rgba(138,160,191,.4);padding:7px 14px;border-radius:30px;}
+  .eyebrow{font-family:'Poppins';font-weight:600;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);}
+  h1{font-weight:800;font-size:clamp(2.2rem,6vw,4rem);line-height:1.03;letter-spacing:-.025em;margin:14px 0 4px;}
+  h1 .c{color:var(--cyan);}
+  .hero .subline{font-family:'Poppins';font-weight:500;font-size:clamp(1.05rem,2.2vw,1.45rem);color:#9fb2cc;margin-bottom:16px;}
+  .hero p.lead{font-size:clamp(1rem,2vw,1.14rem);color:#c3d0e2;max-width:640px;}
+  .hero .hint{display:inline-flex;align-items:center;gap:9px;margin-top:24px;font-family:'Poppins';font-weight:500;font-size:.84rem;color:#bfe9fb;background:rgba(72,211,255,.08);border:1px solid rgba(72,211,255,.22);padding:9px 16px;border-radius:30px;}
+  .hero .hint svg{width:16px;height:16px;}
+
+  /* CONTROLS */
+  .controls{display:flex;justify-content:flex-end;gap:18px;max-width:980px;margin:26px auto -4px;padding:0 28px;}
+  .ctl{background:none;border:none;cursor:pointer;font-family:'Poppins';font-weight:600;font-size:.8rem;color:var(--steel-2);display:flex;align-items:center;gap:6px;padding:6px 4px;}
+  .ctl:hover{color:var(--steel);}
+  .ctl svg{width:15px;height:15px;}
+
+  /* ACCORDION — chapters */
+  .chapters{max-width:980px;margin:18px auto 60px;padding:0 28px;}
+  .acc{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--soft-shadow-sm);margin-bottom:16px;overflow:hidden;transition:box-shadow .25s ease,border-color .25s ease;}
+  .acc.open{box-shadow:var(--soft-shadow);border-color:var(--cyan-line);}
+  .acc-head{display:flex;align-items:center;gap:18px;width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:24px 28px;font-family:'Mulish';}
+  .acc-head:hover{background:var(--paper-2);}
+  .chap-num{font-family:'Poppins';font-weight:700;font-size:1rem;width:42px;height:42px;border-radius:11px;background:var(--navy);color:var(--cyan);display:grid;place-items:center;flex-shrink:0;transition:background .25s ease,color .25s ease;}
+  .acc.open .chap-num{background:var(--cyan);color:var(--navy);}
+  .chap-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .chap-tt .t{font-family:'Poppins';font-weight:700;font-size:1.22rem;line-height:1.15;color:var(--ink);}
+  .chap-tt .s{font-size:.9rem;color:var(--slate-2);margin-top:1px;}
+  .chev{flex-shrink:0;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;transition:transform .35s ease,border-color .25s ease,background .25s ease;}
+  .chev svg{width:15px;height:15px;stroke:var(--slate);}
+  .acc.open .chev{transform:rotate(180deg);border-color:var(--cyan);background:var(--cyan-soft);}
+  .acc.open .chev svg{stroke:var(--steel);}
+  .acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s ease;}
+  .acc.open>.acc-body{grid-template-rows:1fr;}
+  .acc-body>.inner{overflow:hidden;}
+  .acc-body .pad{padding:4px 28px 28px;}
+  .chap-lead{color:var(--slate);font-size:1.02rem;margin-bottom:18px;border-left:3px solid var(--cyan);padding-left:14px;}
+  .chap-lead strong{color:var(--ink);}
+
+  /* PRINCÍPIO cards */
+  .pcard{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-bottom:14px;}
+  .pcard . tagx{}
+  .pcard .ptag{font-family:'Poppins';font-weight:700;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);background:var(--cyan-soft);border:1px solid var(--cyan-line);padding:5px 11px;border-radius:30px;display:inline-block;margin-bottom:12px;}
+  .pcard .big{font-family:'Poppins';font-weight:700;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.18;}
+  .pcard .big em{font-style:normal;color:var(--steel-2);box-shadow:inset 0 -.5em 0 var(--cyan-soft);}
+  .pcard p{margin-top:10px;color:var(--slate);font-size:.98rem;}
+  .pcard p strong{color:var(--ink);}
+
+  /* NESTED accordion (ritos / papéis / sub-itens) */
+  .sub{background:var(--paper);border:1px solid var(--line);border-radius:13px;margin-bottom:11px;overflow:hidden;transition:border-color .2s ease;}
+  .sub.open{border-color:var(--cyan-line);}
+  .sub-head{display:flex;align-items:center;gap:15px;width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:16px 20px;font-family:'Mulish';}
+  .sub-head:hover{background:var(--paper-2);}
+  .sub-ic{width:40px;height:40px;border-radius:11px;background:var(--navy);display:grid;place-items:center;flex-shrink:0;}
+  .sub-ic svg{width:21px;height:21px;}
+  .sub-ic.num{color:var(--cyan);font-family:'Poppins';font-weight:700;font-size:1.05rem;}
+  .sub-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .sub-tt .n{font-family:'Poppins';font-weight:700;font-size:1.08rem;color:var(--ink);line-height:1.1;}
+  .sub-tt .m{font-size:.82rem;color:var(--slate-2);}
+  .sub-dur{font-family:'Poppins';font-weight:600;font-size:.72rem;color:var(--steel);background:var(--cyan-soft);border:1px solid var(--cyan-line);padding:5px 11px;border-radius:30px;flex-shrink:0;white-space:nowrap;}
+  .sub .chev{width:26px;height:26px;}
+  .sub .chev svg{width:13px;height:13px;}
+  .sub.open .chev{transform:rotate(180deg);border-color:var(--cyan);background:var(--cyan-soft);}
+  .sub-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s ease;}
+  .sub.open>.sub-body{grid-template-rows:1fr;}
+  .sub-body>.inner{overflow:hidden;}
+  .sub-body .pad{padding:2px 20px 20px 75px;}
+
+  /* SUB "flat" — accordion sem o ícone-papel, pad alinhado à esquerda (partes do capítulo, sub-ritos, impedimento) */
+  .sub.flat>.sub-body .pad{padding:6px 20px 22px;}
+  .sub.flat .sub-ic{background:linear-gradient(140deg,var(--cyan),var(--steel-2));}
+  .sub.flat .sub-ic.num{color:var(--navy);}
+  .sub.part{margin-bottom:14px;}
+  .sub.part>.sub-head{padding:20px 22px;}
+  .sub.part .sub-tt .n{font-size:1.16rem;}
+  .sub.part .part-k{font-family:'Poppins';font-weight:700;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--steel-2);}
+  .sub-ic.num.seq{font-size:.82rem;letter-spacing:-.02em;}
+
+  .lbl{font-family:'Poppins';font-weight:600;font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;color:var(--steel-2);margin:12px 0 2px;}
+  .produto{font-family:'Poppins';font-weight:600;font-size:.98rem;color:var(--ink);}
+
+  /* PRODUTO destacado (ritos) — o entregável único de cada cerimônia */
+  .produto-box{position:relative;display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:center;background:linear-gradient(135deg,var(--navy),var(--steel) 130%);color:#fff;border-radius:13px;padding:18px 20px;margin:6px 0 4px;box-shadow:var(--soft-shadow-sm);overflow:hidden;}
+  .produto-box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cyan);}
+  .produto-box::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(72,211,255,.22),transparent 70%);}
+  .produto-box .pb-ic{width:42px;height:42px;border-radius:11px;background:rgba(72,211,255,.14);border:1px solid rgba(72,211,255,.32);display:grid;place-items:center;position:relative;z-index:2;}
+  .produto-box .pb-ic svg{width:22px;height:22px;}
+  .produto-box .pb-body{position:relative;z-index:2;min-width:0;}
+  .produto-box .pb-k{font-family:'Poppins';font-weight:700;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);}
+  .produto-box .pb-v{font-family:'Poppins';font-weight:700;font-size:1.08rem;line-height:1.18;color:#fff;margin-top:2px;}
+  ul.rules{list-style:none;margin-top:4px;}
+  ul.rules li{position:relative;padding-left:20px;font-size:.93rem;color:var(--slate);margin-top:8px;}
+  ul.rules li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px var(--cyan-soft);}
+  ul.rules li em{font-style:normal;color:var(--ink);font-weight:600;}
+  .role-desc{color:var(--slate);font-size:.94rem;}
+  .role-desc strong{color:var(--ink);}
+  .tripod{display:flex;gap:10px;margin-top:14px;}
+  .tripod .t{flex:1;text-align:center;border:1px solid var(--cyan-line);background:var(--cyan-soft);border-radius:11px;padding:13px 8px;}
+  .tripod .t b{display:block;font-family:'Poppins';font-weight:700;font-size:.96rem;color:var(--steel);}
+  .tripod .t small{font-size:.72rem;color:var(--slate);}
+  .guardian-badge{display:inline-flex;align-items:center;gap:7px;font-family:'Poppins';font-weight:600;font-size:.72rem;color:var(--cyan);background:rgba(72,211,255,.12);border:1px solid rgba(72,211,255,.3);padding:4px 11px;border-radius:30px;margin-top:2px;}
+  .moreinfo{display:inline-flex;align-items:center;gap:8px;font-family:'Poppins';font-weight:600;font-size:.84rem;text-decoration:none;color:var(--steel-2);margin-bottom:16px;}
+  .moreinfo svg{width:15px;height:15px;}
+  .moreinfo:hover{text-decoration:underline;}
+  .role-layout{display:grid;grid-template-columns:128px 1fr;gap:22px;align-items:start;}
+  .role-illus{width:128px;height:128px;border-radius:18px;background:linear-gradient(150deg,#15294a,var(--navy) 60%);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(72,211,255,.18);}
+  .role-illus::after{content:"";position:absolute;right:-26px;top:-26px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(72,211,255,.22),transparent 70%);}
+  .role-illus svg{width:78px;height:78px;position:relative;z-index:2;}
+  .role-text{min-width:0;}
+  .gp-quote{background:var(--navy);color:#fff;border-radius:11px;padding:14px 18px;margin-bottom:14px;position:relative;overflow:hidden;}
+  .gp-quote::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 130% at 100% 0,rgba(72,211,255,.18),transparent 60%);}
+  .gp-quote .q{font-family:'Poppins';font-weight:700;font-size:1.02rem;line-height:1.22;position:relative;z-index:2;}
+  .gp-quote .q .hl{color:var(--cyan);}
+  .gp-quote .by{font-size:.78rem;color:#9fb2cc;margin-top:5px;position:relative;z-index:2;}
+  .guard-note{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:center;background:var(--cyan-soft);border:1px solid var(--cyan-line);border-radius:12px;padding:14px 18px;margin:12px 0 18px;font-size:.92rem;color:var(--slate);}
+  .guard-note svg{width:26px;height:26px;}
+  .guard-note strong{color:var(--ink);}
+  .keyfn{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--cyan-soft);border:1px solid var(--cyan-line);border-left:4px solid var(--cyan);border-radius:10px;padding:11px 14px;margin:12px 0;font-size:.92rem;color:var(--slate);}
+  .keyfn svg{width:20px;height:20px;margin-top:1px;}
+  .keyfn b{color:var(--steel);font-family:'Poppins';font-weight:700;}
+  @media(max-width:560px){
+    .role-layout{grid-template-columns:1fr;gap:14px;}
+    .role-illus{width:100%;height:96px;}
+    .role-illus svg{width:62px;height:62px;}
+  }
+
+  /* RITOS infographic */
+  .ritos-info{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin:8px 0 26px;}
+  .ritos-info::before{content:"";position:absolute;left:11%;right:11%;top:31px;height:3px;background:linear-gradient(90deg,var(--cyan),var(--steel-2));border-radius:3px;z-index:1;}
+  .ri-step{text-align:center;position:relative;padding:0 4px;}
+  .ri-node{width:62px;height:62px;border-radius:50%;background:#fff;border:3px solid var(--cyan);display:grid;place-items:center;margin:0 auto 10px;position:relative;z-index:2;box-shadow:0 6px 16px rgba(15,23,42,.12);}
+  .ri-node svg{width:26px;height:26px;}
+  .ri-node .ord{position:absolute;top:-5px;right:-5px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:var(--cyan);font-family:'Poppins';font-weight:700;font-size:.7rem;display:grid;place-items:center;}
+  .ri-name{font-family:'Poppins';font-weight:700;font-size:.92rem;color:var(--ink);line-height:1.12;}
+  .ri-dur{font-size:.71rem;color:var(--slate-2);margin-top:2px;}
+  @media(max-width:720px){
+    .ritos-info{grid-template-columns:repeat(3,1fr);gap:20px 6px;}
+    .ritos-info::before{display:none;}
+  }
+
+  /* PRAZO */
+  .gp-macro{display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:start;background:linear-gradient(180deg,var(--cyan-soft),#fff);border:1px solid var(--cyan-line);border-left:5px solid var(--cyan);border-radius:13px;padding:20px 24px;margin-bottom:24px;}
+  .gp-macro .ic{width:44px;height:44px;border-radius:11px;background:var(--navy);display:grid;place-items:center;}
+  .gp-macro .ic svg{width:23px;height:23px;}
+  .gp-macro h4{font-family:'Poppins';font-weight:700;font-size:1.04rem;margin-bottom:4px;}
+  .gp-macro p{color:var(--slate);font-size:.95rem;}
+  .gp-macro p strong{color:var(--steel);}
+  .arrowback{display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:14px;font-family:'Poppins';font-weight:600;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--steel-2);}
+  .arrowback svg{width:110px;height:15px;}
+  .flowbar{display:flex;border-radius:14px;overflow:hidden;box-shadow:var(--soft-shadow-sm);flex-wrap:wrap;border:1px solid var(--line);}
+  .seg{flex:1;min-width:170px;padding:24px 20px;}
+  .seg .tnum{font-family:'Poppins';font-weight:600;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;}
+  .seg .ttl{font-family:'Poppins';font-weight:700;font-size:1.22rem;margin:5px 0;}
+  .seg p{font-size:.88rem;}
+  .seg.client{background:var(--navy);color:#fff;}.seg.client .tnum{color:var(--cyan);}.seg.client p{color:#c3d0e2;}
+  .seg.test{background:var(--steel);color:#fff;}.seg.test .tnum{color:#bfe9fb;}.seg.test p{color:#d7ecf3;}
+  .seg.dev{background:var(--cyan);color:var(--navy);}.seg.dev .tnum{color:var(--steel);}.seg.dev p{color:#0c3a52;}
+  .capacity{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .cap-card{background:var(--paper-2);border:1px solid var(--line);border-radius:13px;padding:22px;}
+  .cap-card h4{font-family:'Poppins';font-weight:700;font-size:1.06rem;margin-bottom:8px;display:flex;align-items:center;gap:10px;}
+  .cap-card h4 .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--cyan-soft);flex-shrink:0;}
+  .cap-card h4 .ic svg{width:17px;height:17px;}
+  .cap-card.warn{border-color:var(--cyan-line);background:linear-gradient(180deg,var(--cyan-soft),#fff);}
+  .cap-card p{font-size:.93rem;color:var(--slate);}
+  .cap-card p strong{color:var(--ink);}
+
+  /* IMPEDIMENTO */
+  .imped{background:var(--navy);color:#fff;border-radius:14px;padding:28px 30px;display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start;position:relative;overflow:hidden;}
+  .imped::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cyan);}
+  .imped .warnico svg{width:48px;height:48px;}
+  .imped .def{font-family:'Poppins';font-weight:700;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.2;}
+  .imped .def span{color:var(--cyan);}
+  .imped p{margin-top:10px;color:#c3d0e2;font-size:.96rem;}
+  .imped .pills{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap;}
+  .pill{font-family:'Poppins';font-weight:500;font-size:.74rem;padding:6px 13px;border-radius:30px;border:1px solid var(--cyan);color:var(--cyan);}
+  .pill.no{border-color:rgba(255,255,255,.25);color:#8aa0bf;text-decoration:line-through;}
+
+  /* CARDS demo */
+  .cards-demo{display:flex;gap:11px;flex-wrap:wrap;align-items:center;margin-top:6px;}
+  .ccard{width:120px;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:15px 13px;box-shadow:var(--soft-shadow-sm);}
+  .ccard .n{font-family:'Poppins';font-weight:800;font-size:1.6rem;color:var(--steel-2);}
+  .ccard .ln{height:6px;background:var(--line);border-radius:4px;margin-top:8px;}
+  .ccard .ln.short{width:60%;}
+  .ccard .hrs{font-family:'Poppins';font-weight:600;font-size:.66rem;color:var(--steel);margin-top:10px;}
+  .ccard.dep{border:1px dashed var(--cyan);background:var(--cyan-soft);}
+  .ccard.dep .n{color:var(--steel);}
+  .carr{font-family:'Poppins';font-weight:700;font-size:1.25rem;color:var(--line-2);}
+
+  /* GOLDEN */
+  .golden{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .gcol{border-radius:14px;padding:26px 24px;}
+  .gcol.in{background:var(--paper-2);border:1px solid var(--cyan-line);}
+  .gcol.out{background:var(--navy);color:#fff;}
+  .gcol .glbl{font-family:'Poppins';font-weight:600;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;display:inline-block;padding:6px 13px;border-radius:30px;margin-bottom:13px;}
+  .gcol.in .glbl{background:var(--cyan-soft);color:var(--steel);border:1px solid var(--cyan-line);}
+  .gcol.out .glbl{background:var(--cyan);color:var(--navy);}
+  .gcol h3{font-family:'Poppins';font-weight:700;font-size:1.3rem;line-height:1.1;margin-bottom:11px;}
+  .gcol.out h3{color:#fff;}
+  .gcol .q{font-size:1rem;color:var(--slate);}
+  .gcol.out .q{color:#c3d0e2;}
+  .gcol .ans{margin-top:13px;font-family:'Poppins';font-weight:600;font-size:.92rem;padding:12px 16px;border-radius:10px;}
+  .gcol.in .ans{background:var(--cyan-soft);color:var(--steel);}
+  .gcol.out .ans{background:rgba(72,211,255,.12);color:var(--cyan);border:1px solid rgba(72,211,255,.3);}
+
+  /* QUOTE strip inside princípios */
+  .qstrip{background:var(--navy);color:#fff;border-radius:14px;padding:30px 28px;text-align:center;position:relative;overflow:hidden;}
+  .qstrip::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 130% at 50% -10%,rgba(72,211,255,.18),transparent 60%);}
+  .qstrip blockquote{font-family:'Poppins';font-weight:700;font-size:clamp(1.2rem,3vw,1.7rem);line-height:1.15;position:relative;z-index:2;}
+  .qstrip blockquote .hl{color:var(--cyan);}
+  .qstrip .by{font-family:'Poppins';font-weight:500;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#8aa0bf;margin-top:14px;position:relative;z-index:2;}
+
+  /* RULE BOX (regra extra) */
+  .rulebox{background:var(--navy);color:#fff;border-radius:14px;padding:24px 28px;border-left:5px solid var(--cyan);margin-top:18px;position:relative;overflow:hidden;}
+  .rulebox::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(72,211,255,.16),transparent 70%);}
+  .rulebox .glbl{font-family:'Poppins';font-weight:600;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;background:var(--cyan);color:var(--navy);display:inline-block;padding:6px 13px;border-radius:30px;margin-bottom:12px;position:relative;z-index:2;}
+  .rulebox h4{font-family:'Poppins';font-weight:700;font-size:clamp(1.1rem,2.4vw,1.4rem);line-height:1.2;position:relative;z-index:2;}
+  .rulebox h4 .c{color:var(--cyan);}
+  .rulebox p{margin-top:10px;color:#c3d0e2;font-size:.97rem;position:relative;z-index:2;}
+  .rulebox p strong{color:#fff;}
+
+  /* SPLIT infographic — o quê x o como */
+  .split-info{display:grid;grid-template-columns:1fr 56px 1fr;align-items:stretch;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--soft-shadow-sm);margin-bottom:12px;}
+  .si-side{padding:24px 20px;text-align:center;}
+  .si-side.what{background:linear-gradient(180deg,var(--cyan-soft),#fff);}
+  .si-side.how{background:var(--navy);color:#fff;}
+  .si-ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin:0 auto 12px;}
+  .si-side.what .si-ic{background:#fff;border:1px solid var(--cyan-line);}
+  .si-side.how .si-ic{background:rgba(72,211,255,.14);border:1px solid rgba(72,211,255,.3);}
+  .si-ic svg{width:26px;height:26px;}
+  .si-k{font-family:'Poppins';font-weight:700;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--steel-2);}
+  .si-side.how .si-k{color:var(--cyan);}
+  .si-v{font-family:'Poppins';font-weight:700;font-size:1.25rem;margin:2px 0 6px;}
+  .si-side p{font-size:.88rem;color:var(--slate);}
+  .si-side.how p{color:#c3d0e2;}
+  .si-x{display:grid;place-items:center;font-family:'Poppins';font-weight:700;font-size:1.3rem;color:var(--slate-2);background:#fff;}
+  .si-note{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;background:var(--navy);color:#dbe6f4;border-radius:12px;padding:16px 20px;font-size:.92rem;border-left:5px solid var(--cyan);}
+  .si-note svg{width:26px;height:26px;margin-top:1px;}
+  .si-note strong{color:var(--cyan);}
+  @media(max-width:560px){.split-info{grid-template-columns:1fr;}.si-x{padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}}
+
+  /* CAPACITY bar viz */
+  .cap-viz{background:var(--paper-2);border:1px solid var(--line);border-radius:13px;padding:22px 24px;margin-top:22px;}
+  .cv-row{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
+  .cv-lbl{font-family:'Poppins';font-weight:600;font-size:.82rem;width:140px;flex-shrink:0;color:var(--slate);}
+  .cv-track{flex:1;background:#e3eaf2;border-radius:30px;height:30px;overflow:hidden;}
+  .cv-fill{height:100%;border-radius:30px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font-family:'Poppins';font-weight:700;font-size:.8rem;color:#fff;}
+  .cv-fill.need{width:100%;background:linear-gradient(90deg,var(--steel),var(--steel-2));}
+  .cv-fill.have{width:66%;background:var(--cyan);color:var(--navy);}
+  .cv-gap{font-family:'Poppins';font-weight:600;font-size:.86rem;color:var(--steel);margin-top:4px;display:flex;align-items:center;gap:8px;}
+  .cv-gap svg{width:16px;height:16px;}
+
+  /* DECISION fork */
+  .fork-q{display:flex;width:max-content;max-width:100%;margin:0 auto 18px;align-items:center;gap:10px;background:var(--navy);color:#fff;font-family:'Poppins';font-weight:700;font-size:.98rem;padding:13px 22px;border-radius:30px;box-shadow:var(--soft-shadow-sm);text-align:center;}
+  .fork-q svg{width:20px;height:20px;flex-shrink:0;}
+  .branch{font-family:'Poppins';font-weight:700;font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:7px;margin-bottom:11px;display:inline-flex;align-items:center;gap:6px;}
+  .gcol.in .branch{background:var(--cyan);color:var(--navy);}
+  .gcol.out .branch{background:rgba(72,211,255,.15);color:var(--cyan);border:1px solid rgba(72,211,255,.3);}
+  .branch svg{width:13px;height:13px;}
+
+  /* TOOL callout */
+  .tool-rule{display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:start;background:linear-gradient(180deg,var(--cyan-soft),#fff);border:1px solid var(--cyan-line);border-left:5px solid var(--cyan);border-radius:13px;padding:20px 24px;margin-top:18px;}
+  .tool-rule .ic{width:44px;height:44px;border-radius:11px;background:var(--navy);display:grid;place-items:center;}
+  .tool-rule .ic svg{width:23px;height:23px;}
+  .tool-rule h4{font-family:'Poppins';font-weight:700;font-size:1.04rem;margin-bottom:4px;}
+  .tool-rule p{color:var(--slate);font-size:.95rem;}
+  .tool-rule p strong{color:var(--steel);}
+
+  /* CLOSING banner */
+  .closing{background:linear-gradient(150deg,#15294a,var(--navy));color:#fff;text-align:center;padding:40px 0;position:relative;overflow:hidden;}
+  .closing::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 130% at 50% -10%,rgba(72,211,255,.18),transparent 60%);}
+  .closing .ce{font-family:'Poppins';font-weight:600;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);position:relative;z-index:2;}
+  .closing blockquote{font-family:'Poppins';font-weight:700;font-size:clamp(1.15rem,2.8vw,1.7rem);line-height:1.2;max-width:760px;margin:8px auto 0;position:relative;z-index:2;}
+  .closing blockquote .hl{color:var(--cyan);}
+
+  /* FOOTER */
+  footer{background:var(--navy);color:#fff;padding:44px 0;}
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center;}
+  .foot-grid .ft-ttl{font-family:'Poppins';font-weight:700;font-size:1.25rem;}
+  .foot-grid .ft-ttl span{color:var(--cyan);}
+  .foot-grid .ft-meta{font-family:'Poppins';font-weight:500;font-size:.72rem;color:#8aa0bf;letter-spacing:.06em;}
+
+  @media(max-width:720px){
+    .capacity,.golden{grid-template-columns:1fr;}
+    .sub-body .pad{padding-left:20px;}
+    .sub-dur{display:none;}
+    .acc-head{padding:20px 20px;gap:14px;}
+    .acc-body .pad{padding:4px 20px 22px;}
+  }
+  @media print{
+    body{background:#fff;}
+    .controls,.chev,.hero .hint{display:none;}
+    .acc-body{grid-template-rows:1fr!important;}
+    .acc-body>.inner,.sub-body>.inner{overflow:visible!important;}
+    .sub-body{grid-template-rows:1fr!important;}
+    header.hero,.imped,.gcol.out,.qstrip,footer,.seg,.chap-num{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .acc,.sub{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="topbar">
+      <!-- Para usar o logo oficial, troque por: <img src="logo-be-new-site.png" alt="Be Solution" style="height:33px"> -->
+      <div class="logo"><span class="mark">be</span> <span>Solution</span></div>
+      <div class="doc-tag">Documento interno</div>
+    </div>
+    <div class="eyebrow">Be Solution · Padronização de Squads</div>
+    <h1>Manual básico da <span class="c">Squad</span></h1>
+    <div class="subline">Regras da Squad</div>
+    <p class="lead">As regras que todo o time da squad deve seguir — e que o GP e o SM, como guardiões do método, fazem valer — para a squad rodar com ritmo, agenda e previsibilidade.</p>
+    <div class="hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      Toque em cada tema para abrir os detalhes
+    </div>
+  </div>
+</header>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <button class="ctl" id="expandAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>Expandir tudo</button>
+  <button class="ctl" id="collapseAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11l-5-5-5 5M17 18l-5-5-5 5"/></svg>Recolher tudo</button>
+</div>
+
+<!-- CHAPTERS -->
+<div class="chapters">
+
+  <!-- CAP 1 — PRINCÍPIOS -->
+  <div class="acc open">
+    <button class="acc-head" aria-expanded="true">
+      <span class="chap-num">01</span>
+      <span class="chap-tt"><span class="t">Princípios da Squad</span><span class="s">As bases que não se discutem</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="acc-body"><div class="inner"><div class="pad">
+      <p class="chap-lead">As bases que não se discutem — em duas partes: <strong>os princípios</strong> e, na sequência, <strong>como o prazo se planeja e se entrega</strong>.</p>
+
+      <!-- Parte 1 -->
+      <div class="sub flat part">
+        <button class="sub-head" aria-expanded="false">
+          <span class="sub-ic num seq">1.1</span>
+          <span class="sub-tt"><span class="n">Quem decide o quê</span><span class="m">O negócio dá o destino; a forma é nossa</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="sub-body"><div class="inner"><div class="pad">
+          <span class="ptag" style="margin-bottom:14px">Princípio · o quê × o como</span>
+          <div class="split-info">
+            <div class="si-side what">
+              <div class="si-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0c4b6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="#0c4b6e" stroke="none"/></svg></div>
+              <div class="si-k">O quê</div>
+              <div class="si-v">O negócio</div>
+              <p>Isso nós entendemos.</p>
+            </div>
+            <div class="si-x">×</div>
+            <div class="si-side how">
+              <div class="si-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
+              <div class="si-k">O como</div>
+              <div class="si-v">A forma de fazer</div>
+              <p>É conosco — e com o Google.</p>
+            </div>
+          </div>
+          <div class="si-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4c4-2 8 2 12 0v9c-4 2-8-2-12 0"/></svg>
+            <div>É <strong>nossa obrigação sinalizar ao Google</strong> quando o cliente insistir em uma forma que prejudique a qualidade e a excelência da entrega.</div>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- Parte 2 -->
+      <div class="sub flat part">
+        <button class="sub-head" aria-expanded="false">
+          <span class="sub-ic num seq">1.2</span>
+          <span class="sub-tt"><span class="n">Prazo &amp; execução</span><span class="m">Como se planeja e se entrega</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="sub-body"><div class="inner"><div class="pad">
+
+
+      <div class="pcard">
+        <span class="ptag">Princípio 00</span>
+        <div class="big">Quem dá o prazo <em>é o negócio</em>.</div>
+        <p>O prazo nasce da demanda do cliente. O técnico diz as horas necessárias — validadas com o tech lead —, mas <strong>não escolhe o quando</strong> da entrega.</p>
+      </div>
+
+      <p class="chap-lead">O <strong>negócio dá o prazo</strong>; o <strong>técnico (dev) dá as horas</strong>. A partir da data do cliente, o prazo é calculado de trás pra frente.</p>
+
+      <!-- como calcular o prazo (abre ao clicar) -->
+      <div class="sub flat" style="margin-top:4px">
+        <button class="sub-head" aria-expanded="false">
+          <span class="sub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <span class="sub-tt"><span class="n">Como calcular o prazo</span><span class="m">De trás pra frente + capacidade — toque para abrir</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="sub-body"><div class="inner"><div class="pad">
+      <div class="lbl" style="margin-bottom:10px">O prazo é calculado de trás pra frente</div>
+      <div class="arrowback">
+        <span>calcula nesta direção</span>
+        <svg viewBox="0 0 110 15" fill="none" stroke="#1a6a8a" stroke-width="2"><path d="M108 7.5H5"/><path d="M12 2 5 7.5l7 5.5"/></svg>
+      </div>
+      <div class="flowbar">
+        <div class="seg dev">
+          <div class="tnum">3 · sobra para o dev</div>
+          <div class="ttl">Desenvolvimento</div>
+          <p>O tempo restante. Somando as horas de todos os cards, descobrimos quantas pessoas/horas por semana são necessárias.</p>
+        </div>
+        <div class="seg test">
+          <div class="tnum">2 · reserva</div>
+          <div class="ttl">Teste</div>
+          <p>Quanto tempo de teste o entregável exige (ex.: uma semana / 10 dias).</p>
+        </div>
+        <div class="seg client">
+          <div class="tnum">1 · ponto de partida</div>
+          <div class="ttl">Data do cliente</div>
+          <p>Ex.: "preciso disso até 30/06." Daí desconta-se tudo para trás.</p>
+        </div>
+      </div>
+
+      <div class="capacity">
+        <div class="cap-card">
+          <h4><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0c4b6e" stroke-width="1.9" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Capacidade real</h4>
+          <p>Some as horas que os técnicos lançaram nos cards e compare com a capacidade da equipe full-time. <strong>Heads ou tech leads técnicos</strong> (de IA, Eng. de Dados, Software, Arquitetura) — ou indicados por eles — validam se as horas batem mesmo.</p>
+        </div>
+        <div class="cap-card warn">
+          <h4><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0c4b6e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".4" fill="#0c4b6e" stroke="none"/></svg></span>Quando não bate → escala</h4>
+          <p>Na semana, precisa de 300h e o time entrega 200h? A squad <strong>não decide</strong> sozinha. O GP comunica e leva a decisão (mais gente, cortar escopo ou avisar atraso) para quem tem visão de recurso.</p>
+        </div>
+      </div>
+
+      <div class="cap-viz">
+        <div class="cv-row">
+          <span class="cv-lbl">Necessárias (semana)</span>
+          <div class="cv-track"><div class="cv-fill need">300h</div></div>
+        </div>
+        <div class="cv-row">
+          <span class="cv-lbl">Capacidade (semana)</span>
+          <div class="cv-track"><div class="cv-fill have">200h</div></div>
+        </div>
+        <div class="cv-gap"><svg viewBox="0 0 24 24" fill="none" stroke="#0c4b6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".4" fill="#0c4b6e" stroke="none"/></svg>Faltam 100h → o GP escala a decisão.</div>
+      </div>
+        </div></div></div>
+      </div>
+
+      <!-- sub: organização dos cards -->
+      <div class="sub" style="margin-top:20px">
+        <button class="sub-head" aria-expanded="false">
+          <span class="sub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="16" rx="1.5"/><rect x="10" y="4" width="6" height="16" rx="1.5"/><path d="M19 6v12"/></svg></span>
+          <span class="sub-tt"><span class="n">Organização dos cards</span><span class="m">Ordem de execução e numeração</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="sub-body"><div class="inner"><div class="pad">
+          <p class="role-desc">Cards em <strong>ordem de execução</strong> e <strong>numerados</strong>. Assim, quando o nº 1 atrasa, enxerga-se na hora o que depende dele.</p>
+          <div class="cards-demo">
+            <div class="ccard"><div class="n">1</div><div class="ln"></div><div class="ln short"></div><div class="hrs">~16h</div></div>
+            <span class="carr">→</span>
+            <div class="ccard dep"><div class="n">2</div><div class="ln"></div><div class="ln short"></div><div class="hrs">depende do 1</div></div>
+            <span class="carr">→</span>
+            <div class="ccard"><div class="n">3</div><div class="ln"></div><div class="ln short"></div><div class="hrs">~24h</div></div>
+            <span class="carr">→</span>
+            <div class="ccard"><div class="n">4</div><div class="ln"></div><div class="ln short"></div><div class="hrs">~8h</div></div>
+          </div>
+        </div></div></div>
+      </div>
+
+    
+        </div></div></div>
+      </div>
+
+    </div></div></div>
+  </div>
+
+  <!-- CAP 2 — RITOS -->
+  <div class="acc">
+    <button class="acc-head" aria-expanded="false">
+      <span class="chap-num">02</span>
+      <span class="chap-tt"><span class="t">Os ritos</span><span class="s">As 5 cerimônias — cada uma com um único produto</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="acc-body"><div class="inner"><div class="pad">
+      <p class="chap-lead">Cada cerimônia tem <strong>um único produto</strong> e um tempo definido. Entrar sem o insumo da etapa anterior é não ter feito o dever de casa.</p>
+
+      <div class="ritos-info">
+        <div class="ri-step">
+          <div class="ri-node"><span class="ord">1</span><svg viewBox="0 0 24 24" fill="none" stroke="#0c4b6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h11M3 17h7"/><circle cx="18.5" cy="15.5" r="3"/><path d="M20.7 17.7 22.5 19.5"/></svg></div>
+          <div class="ri-name">Refinamento</div>
+          <div class="ri-dur">até 1h</div>
+        </div>
+        <div class="ri-step">
+          <div class="ri-node"><span class="ord">2</span><svg viewBox="0 0 24 24" fill="none" stroke="#0c4b6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16 19a4.5 4.5 0 0 1 6.5-4"/></svg></div>
+          <div class="ri-name">Planning</div>
+          <div class="ri-dur">40 min</div>
+        </div>
+        <div class="ri-step">
+          <div class="ri-node"><span class="ord">3</span><svg viewBox="0 0 24 24" fill="none" stroke="#0c4b6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+          <div class="ri-name">Daily</div>
+          <div class="ri-dur">15 min</div>
+        </div>
+        <div class="ri-step">
+          <div class="ri-node"><span class="ord">4</span><svg viewBox="0 0 24 24" fill="none" stroke="#0c4b6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <div class="ri-name">Showcase</div>
+          <div class="ri-dur">40 min · exec.</div>
+        </div>
+        <div class="ri-step">
+          <div class="ri-node"><span class="ord">5</span><svg viewBox="0 0 24 24" fill="none" stroke="#0c4b6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div>
+          <div class="ri-name">Review</div>
+          <div class="ri-dur">até 30 min</div>
+        </div>
+      </div>
+
+      <!-- 1 Refinamento -->
+      <div class="sub">
+        <button class="sub-head" aria-expanded="false">
+          <span class="sub-ic num">1</span>
+          <span class="sub-tt"><span class="n">Refinamento</span><span class="m">Antes da sprint</span></span>
+          <span class="sub-dur">até 1h</span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="sub-body"><div class="inner"><div class="pad">
+          <div class="produto-box">
+            <div class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
+            <div class="pb-body"><div class="pb-k">Produto da cerimônia</div><div class="pb-v">Cards da próxima sprint com estimativa de horas — e as histórias de usuário escritas.</div></div>
+          </div>
+          <div class="lbl">Regras</div>
+          <ul class="rules">
+            <li>Só os cards que entram na próxima sprint — não o projeto inteiro.</li>
+            <li>O <em>analista de requisitos</em> escreve as histórias de usuário — elas precisam estar prontas até o fim do refinamento.</li>
+            <li>O técnico estima as horas <em>sem</em> saber quem vai executar.</li>
+            <li>Faltou requisito? Vira apontamento de tarefa.</li>
+          </ul>
+        </div></div></div>
+      </div>
+
+      <!-- 2 Planning -->
+      <div class="sub">
+        <button class="sub-head" aria-expanded="false">
+          <span class="sub-ic num">2</span>
+          <span class="sub-tt"><span class="n">Planning</span><span class="m">Início do squad</span></span>
+          <span class="sub-dur">40 min — nem mais</span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="sub-body"><div class="inner"><div class="pad">
+          <div class="produto-box">
+            <div class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
+            <div class="pb-body"><div class="pb-k">Produto da cerimônia</div><div class="pb-v">A divisão das tarefas entre as pessoas.</div></div>
+          </div>
+          <div class="lbl">Regras</div>
+          <ul class="rules">
+            <li>As horas já devem estar nos cards do Zoho — quem chega sem elas não cumpriu o refinamento.</li>
+            <li>As <em>histórias de usuário já devem estar escritas</em> — a planning não é o momento de redigi-las.</li>
+            <li>Negócio estudou, técnico estimou, GP entendeu o contexto.</li>
+            <li>Sair com cada card atribuído a uma pessoa.</li>
+          </ul>
+        </div></div></div>
+      </div>
+
+      <!-- 3 Daily -->
+      <div class="sub">
+        <button class="sub-head" aria-expanded="false">
+          <span class="sub-ic num">3</span>
+          <span class="sub-tt"><span class="n">Daily</span><span class="m">Todo dia</span></span>
+          <span class="sub-dur">15 min — não 1 hora</span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="sub-body"><div class="inner"><div class="pad">
+          <div class="produto-box">
+            <div class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
+            <div class="pb-body"><div class="pb-k">Produto da cerimônia</div><div class="pb-v">Encaminhar impedimentos. Só isso.</div></div>
+          </div>
+          <div class="lbl">Regras</div>
+          <ul class="rules">
+            <li>Não se resolve problema na daily — encaminha-se.</li>
+            <li>Quem está impedido + quem resolve → marca-se um horário à parte.</li>
+            <li><em>Ideia nova ou opinião? Não</em> — isso vai para uma review ao final de cada entrega macro ou versão.</li>
+          </ul>
+        </div></div></div>
+      </div>
+
+      <!-- Quadro: o que é impedimento (abre ao clicar) -->
+      <div class="sub flat" style="margin:6px 0 11px">
+        <button class="sub-head" aria-expanded="false">
+          <span class="sub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".5" fill="#0f172a" stroke="none"/></svg></span>
+          <span class="sub-tt"><span class="n">O que é impedimento</span><span class="m">Quando declarar — toque para abrir</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="sub-body"><div class="inner"><div class="pad">
+          <div class="imped">
+            <div class="warnico"><svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".5" fill="#48d3ff" stroke="none"/></svg></div>
+            <div>
+              <div class="def">Impedimento é tudo que <span>impacta o prazo combinado</span> — não só o que para o projeto.</div>
+              <p>Mesmo que o trabalho continue, se há risco de mudar a data, declara-se impedimento — inclusive pendências do lado do cliente. Se a gente não bater, ele não faz; e uma hora trava. Sinaliza-se quietinho, antes de travar.</p>
+              <div class="pills">
+                <span class="pill">Risco de mudar a data ✓</span>
+                <span class="pill">Pendência do cliente ✓</span>
+                <span class="pill no">Só o que para o projeto</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- 4 Showcase -->
+      <div class="sub">
+        <button class="sub-head" aria-expanded="false">
+          <span class="sub-ic num">4</span>
+          <span class="sub-tt"><span class="n">Showcase</span><span class="m">Semanal ou quinzenal</span></span>
+          <span class="sub-dur">40 min — executiva</span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="sub-body"><div class="inner"><div class="pad">
+          <div class="produto-box">
+            <div class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
+            <div class="pb-body"><div class="pb-k">Produto da cerimônia</div><div class="pb-v">Apresentação dos avanços para o negócio.</div></div>
+          </div>
+          <div class="lbl">Regras</div>
+          <ul class="rules">
+            <li>Apresentação <em>prática</em> dos avanços + um resumo breve do andamento da semana.</li>
+            <li>Falar em alto nível de negócios — não no detalhe técnico.</li>
+            <li>Convidar os executivos que não estão no dia a dia.</li>
+          </ul>
+        </div></div></div>
+      </div>
+
+      <!-- 5 Review -->
+      <div class="sub">
+        <button class="sub-head" aria-expanded="false">
+          <span class="sub-ic num">5</span>
+          <span class="sub-tt"><span class="n">Review</span><span class="m">A cada ~60 dias · ao fim de uma entrega macro</span></span>
+          <span class="sub-dur">até 30 min</span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="sub-body"><div class="inner"><div class="pad">
+          <div class="produto-box">
+            <div class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
+            <div class="pb-body"><div class="pb-k">Produto da cerimônia</div><div class="pb-v">É a hora de trazer novas ideias.</div></div>
+          </div>
+          <div class="lbl">Regras</div>
+          <ul class="rules">
+            <li>O momento certo para <em>novas ideias</em>, opiniões e melhorias — é aqui, e não na daily, na planning ou demais agendas, que elas entram.</li>
+            <li>Dura <em>no máximo 30 min</em>.</li>
+            <li>Estimativa de cadência: <em>a cada ~60 dias</em>, marcada ao fechar uma entrega macro ou versão.</li>
+          </ul>
+        </div></div></div>
+      </div>
+
+    </div></div></div>
+  </div>
+
+  <!-- CAP 3 — PAPÉIS -->
+  <div class="acc">
+    <button class="acc-head" aria-expanded="false">
+      <span class="chap-num">03</span>
+      <span class="chap-tt"><span class="t">Os papéis</span><span class="s">Quem faz o quê — e todos servem ao ritmo</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="acc-body"><div class="inner"><div class="pad">
+      <p class="chap-lead">Todos os papéis existem para uma coisa: <strong>manter o ritmo</strong>. Cada um sustenta uma parte da máquina.</p>
+      <div class="qstrip" style="margin-bottom:14px">
+        <blockquote>Quem controla o <span class="hl">tema</span> e a <span class="hl">agenda</span> controla a negociação — e tem poder sobre ela.</blockquote>
+        <div class="by">O poder da squad é o poder de manter o ritmo — e ele é do GP.</div>
+      </div>
+      <div class="guard-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0c4b6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 8 8 11 4.5-3 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>
+        <div><strong>O GP e o SM são os guardiões do método.</strong> Sugestões de melhoria são bem-vindas — improviso fora da regra, não.</div>
+      </div>
+      <a class="moreinfo" href="https://docs.google.com/document/d/11jMAa5TjkMeODCt7j2_kuxznIsDaEZrN/edit" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M21 3 10 14"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>
+        Mais informações — documento completo dos papéis
+      </a>
+
+      <!-- GP -->
+      <div class="sub">
+        <button class="sub-head" aria-expanded="false">
+          <span class="sub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/><path d="M2 20h20"/></svg></span>
+          <span class="sub-tt"><span class="n">GP — Gerente de Projeto</span><span class="m">Guardião do Método</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="sub-body"><div class="inner"><div class="pad"><div class="role-layout">
+          <div class="role-illus"><svg viewBox="0 0 64 64" fill="none" stroke="#48d3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="14" width="40" height="30" rx="3"/><path d="M12 22h40"/><path d="M18 18h.01M22 18h.01"/><path d="M20 50h24"/><path d="M32 44v6"/><path d="M18 36l5-6 5 4 6-8 4 5"/><circle cx="44" cy="9" r="3" fill="#48d3ff" stroke="none"/></svg></div>
+          <div class="role-text">
+          <span class="guardian-badge">★ Guardião do Método</span>
+          <p class="role-desc" style="margin-top:10px">Tem o <strong>poder da agenda</strong>: comanda a pauta e dá ritmo às cerimônias. Poder para <strong>fazer a regra valer</strong>, não para inovar à vontade.</p>
+          <div class="keyfn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0c4b6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg>
+            <div><b>Função-chave:</b> além do micro (o card, a hora), olhar o macro e fazer a ponte entre o prazo do cliente e a execução do time.</div>
+          </div>
+          <ul class="rules">
+            <li>Comandar a pauta e manter ritmo, tópicos e tempo de cada agenda.</li>
+            <li>Cobrar e escalar: horas nos cards, documentação, pendências.</li>
+            <li>Saber <em>defender a entrega perante o cliente</em>.</li>
+            <li>Quem comanda a pauta na squad é o GP — mesmo que um cliente participe, ele vira membro do squad.</li>
+          </ul>
+          </div>
+        </div></div></div></div>
+      </div>
+
+      <!-- SM -->
+      <div class="sub">
+        <button class="sub-head" aria-expanded="false">
+          <span class="sub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 8 8 11 4.5-3 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="sub-tt"><span class="n">Scrum Master</span><span class="m">Guardião do Método · assessora o GP</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="sub-body"><div class="inner"><div class="pad"><div class="role-layout">
+          <div class="role-illus"><svg viewBox="0 0 64 64" fill="none" stroke="#48d3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8 16 14v12c0 12 8 18 16 22 8-4 16-10 16-22V14L32 8z"/><path d="M40 26a8 8 0 1 1-3-6"/><path d="M40 18v6h-6"/></svg></div>
+          <div class="role-text">
+          <span class="guardian-badge">★ Guardião do Método</span>
+          <p class="role-desc" style="margin-top:10px">Assessora o GP, <strong>focado nos ritos</strong>. Garante que as cerimônias aconteçam no formato e no tempo certos.</p>
+          <ul class="rules">
+            <li>Zelar pelo formato e pela duração de cada rito.</li>
+            <li>Apoiar o GP na condução das agendas.</li>
+            <li>Tirar atrito do processo para o ritmo não cair.</li>
+          </ul>
+          </div>
+        </div></div></div></div>
+      </div>
+
+      <!-- PO -->
+      <div class="sub">
+        <button class="sub-head" aria-expanded="false">
+          <span class="sub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.2"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 4l1.5 1.5L23 3"/></svg></span>
+          <span class="sub-tt"><span class="n">PO — Product Owner</span><span class="m">O cliente dentro do time</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="sub-body"><div class="inner"><div class="pad"><div class="role-layout">
+          <div class="role-illus"><svg viewBox="0 0 64 64" fill="none" stroke="#48d3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16h36L37 33v13l-10 5V33L14 16z"/><circle cx="48" cy="13" r="6"/><path d="M48 9v3M48 13h2.5"/></svg></div>
+          <div class="role-text">
+          <p class="role-desc">Apropria-se do negócio a ponto de ser <strong>um cliente dentro do nosso time</strong>. Funciona como o filtro do produto antes do cliente real.</p>
+          <ul class="rules">
+            <li>Ajudar o time a entender os contextos.</li>
+            <li>Ajudar a desenhar os fluxos e as rotas — <em>não apenas o caminho feliz da API</em>.</li>
+            <li>Funcionar como filtro antes do cliente, sempre olhando para o produto.</li>
+            <li>Saber <em>defender a entrega perante o cliente</em>.</li>
+          </ul>
+          </div>
+        </div></div></div></div>
+      </div>
+
+      <!-- AN -->
+      <div class="sub">
+        <button class="sub-head" aria-expanded="false">
+          <span class="sub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h6M7 12h10M7 16h8"/></svg></span>
+          <span class="sub-tt"><span class="n">Analista de Negócios</span><span class="m">Entende o negócio e traduz para o técnico</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="sub-body"><div class="inner"><div class="pad"><div class="role-layout">
+          <div class="role-illus"><svg viewBox="0 0 64 64" fill="none" stroke="#48d3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="32" r="5"/><circle cx="34" cy="18" r="5"/><circle cx="34" cy="46" r="5"/><circle cx="52" cy="32" r="4"/><path d="M19 32h6M27 28l3-6M27 36l3 6M39 21l9 8M39 43l9-8"/></svg></div>
+          <div class="role-text">
+          <p class="role-desc"><strong>Entende o negócio a fundo.</strong> Conversa com o cliente em linguagem de negócios e <strong>traduz para o time em linguagem técnica</strong> — é a ponte entre os dois mundos.</p>
+          <ul class="rules">
+            <li>Entender o negócio e o contexto do cliente.</li>
+            <li>Comunicar-se com o cliente em <em>linguagem de negócios</em>.</li>
+            <li>Traduzir a demanda para o time em <em>linguagem técnica</em>.</li>
+            <li><em>Escrever as histórias de usuário</em> — prontas até o refinamento.</li>
+          </ul>
+          <div class="lbl" style="margin-top:14px">Entrega o tripé</div>
+          <div class="tripod">
+            <div class="t"><b>Protótipo</b><small>só a visão</small></div>
+            <div class="t"><b>Fluxo</b><small>o caminho inteiro do app, não só o feliz</small></div>
+            <div class="t"><b>Requisito</b><small>o que falta para estimar</small></div>
+          </div>
+          </div>
+        </div></div></div></div>
+      </div>
+
+      <!-- Técnico -->
+      <div class="sub">
+        <button class="sub-head" aria-expanded="false">
+          <span class="sub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="M13 6l-2 12"/></svg></span>
+          <span class="sub-tt"><span class="n">Técnico</span><span class="m">IA · Eng. de Dados · Arquiteto · Dev Back e Front</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="sub-body"><div class="inner"><div class="pad"><div class="role-layout">
+          <div class="role-illus"><svg viewBox="0 0 64 64" fill="none" stroke="#48d3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 20 12 32l10 12"/><path d="M42 20l10 12-10 12"/><path d="M36 16 28 48"/></svg></div>
+          <div class="role-text">
+          <p class="role-desc">Estima e <strong>executa perseguindo os prazos</strong>.</p>
+          <ul class="rules">
+            <li>Estimar as horas da próxima sprint até quinta (ou no refinamento de sexta), já nos cards do Zoho.</li>
+            <li>Preencher diariamente nos cards as horas das atividades executadas.</li>
+            <li>Executar perseguindo os prazos combinados.</li>
+            <li>Avisar sobre impedimentos.</li>
+            <li>Cobrar dos analistas de negócios as informações necessárias ao desenvolvimento.</li>
+          </ul>
+          </div>
+        </div></div></div></div>
+      </div>
+
+      <!-- QA -->
+      <div class="sub">
+        <button class="sub-head" aria-expanded="false">
+          <span class="sub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2.5 2.5L16 8"/><path d="M5 7l7-4 7 4v6c0 4.5-3 7-7 9-4-2-7-4.5-7-9z"/></svg></span>
+          <span class="sub-tt"><span class="n">QA — Qualidade</span><span class="m">Garante a qualidade da entrega</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="sub-body"><div class="inner"><div class="pad"><div class="role-layout">
+          <div class="role-illus"><svg viewBox="0 0 64 64" fill="none" stroke="#48d3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="12" width="28" height="36" rx="3"/><path d="M20 22l3 3 5-6M20 34l3 3 5-6"/><path d="M33 36h4"/><circle cx="44" cy="44" r="7"/><path d="M49 49l5 5"/></svg></div>
+          <div class="role-text">
+          <p class="role-desc">Responsável por <strong>provar que a entrega funciona</strong> antes de ela chegar ao cliente.</p>
+          <ul class="rules">
+            <li>Fazer o plano de teste.</li>
+            <li>Executar os testes necessários.</li>
+          </ul>
+          </div>
+        </div></div></div></div>
+      </div>
+
+    </div></div></div>
+  </div>
+
+  <!-- CAP 4 — HORAS ADICIONAIS -->
+  <div class="acc">
+    <button class="acc-head" aria-expanded="false">
+      <span class="chap-num">04</span>
+      <span class="chap-tt"><span class="t">Horas adicionais</span><span class="s">Só com rastro no Zoho e dupla autorização do head</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="acc-body"><div class="inner"><div class="pad">
+      <p class="chap-lead">Horas além do previsto só entram com <strong>rastro no Zoho</strong> e <strong>autorização do head da área — antes e depois</strong>.</p>
+
+      <div class="lbl">Requisitos</div>
+      <ul class="rules">
+        <li><em>Zoho atualizado:</em> os cards com as horas executadas já lançadas.</li>
+        <li><em>Autorização prévia do head da área</em>, com a estimativa de horas e as tarefas a executar.</li>
+        <li><em>Autorização posterior do head da área</em>, avaliando se as horas batem com as atividades entregues.</li>
+      </ul>
+
+      <div class="capacity">
+        <div class="cap-card">
+          <h4><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0c4b6e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2.5 2.5L16 8"/><circle cx="12" cy="12" r="9"/></svg></span>Antes · autorização prévia</h4>
+          <p>O head da área aprova <strong>com a estimativa de horas e as tarefas</strong> que serão executadas. Sem esse aval, as horas extras não começam.</p>
+        </div>
+        <div class="cap-card warn">
+          <h4><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0c4b6e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></span>Depois · autorização posterior</h4>
+          <p>O head <strong>confere se as horas batem</strong> com as atividades entregues. É a validação final do que foi lançado.</p>
+        </div>
+      </div>
+
+      <div class="keyfn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0c4b6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h6M7 12h10M7 16h8"/></svg>
+        <div><b>Zoho sempre em dia:</b> os cards precisam estar atualizados com as horas executadas lançadas — é o registro que sustenta as duas autorizações.</div>
+      </div>
+    </div></div></div>
+  </div>
+
+  <!-- CAP 5 — FERRAMENTAS -->
+  <div class="acc">
+    <button class="acc-head" aria-expanded="false">
+      <span class="chap-num">05</span>
+      <span class="chap-tt"><span class="t">Ferramentas</span><span class="s">Vibecoding, licenças e governança</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="acc-body"><div class="inner"><div class="pad">
+      <p class="chap-lead">O uso de <strong>vibecoding (VB)</strong> está sendo estruturado. As regras abaixo valem para todos os técnicos.</p>
+      <ul class="rules">
+        <li>Cada técnico receberá uma <strong>licença individual</strong> da ferramenta de vibecoding.</li>
+        <li>A ferramenta só pode ser usada para <strong>trabalhos da Be Solution</strong>.</li>
+        <li>Atividades acadêmicas, pessoais ou de outros projetos <em>não são permitidas</em> na ferramenta.</li>
+        <li>Seguir as regras e a governança de VB determinadas pela empresa.</li>
+      </ul>
+      <div class="tool-rule">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21s4-1 7-4l8-8-3-3-8 8c-3 3-4 7-4 7z"/><path d="M14 6l4 4"/><path d="M16 3l5 5"/></svg></div>
+        <div>
+          <h4>A regra do artigo de opinião</h4>
+          <p>O técnico tem a obrigação de <strong>entender estruturalmente o que foi entregue</strong> e saber explicá-lo tecnicamente. Você não escreveu tudo, mas "assinou" — portanto é o responsável pelo conteúdo.</p>
+        </div>
+      </div>
+    </div></div></div>
+  </div>
+
+  <!-- CAP 6 — REGRA DE OURO -->
+  <div class="acc">
+    <button class="acc-head" aria-expanded="false">
+      <span class="chap-num">06</span>
+      <span class="chap-tt"><span class="t">A regra de ouro</span><span class="s">Como decidir na hora</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="acc-body"><div class="inner"><div class="pad">
+      <p class="chap-lead">Antes de perguntar qualquer coisa, descubra de que lado você está.</p>
+      <div class="fork-q"><svg viewBox="0 0 24 24" fill="none" stroke="#48d3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.9.4-1.5 1-1.5 2.2"/><circle cx="11.5" cy="17" r=".5" fill="#48d3ff" stroke="none"/><circle cx="12" cy="12" r="9"/></svg>Está previsto na regra?</div>
+      <div class="golden">
+        <div class="gcol in">
+          <span class="branch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>SIM</span><br>
+          <span class="glbl">Dentro da regra</span>
+          <h3>Não precisa perguntar a ninguém.</h3>
+          <p class="q">A única pergunta válida é:</p>
+          <div class="ans">» "Porque você ainda não fez?"</div>
+        </div>
+        <div class="gcol out">
+          <span class="branch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>NÃO</span><br>
+          <span class="glbl">Fora da regra · exceção</span>
+          <h3>Escala. Sempre.</h3>
+          <p class="q">Não está previsto? Não é decisão da squad.</p>
+          <div class="ans">» leva para heads ou diretoria</div>
+        </div>
+      </div>
+    </div></div></div>
+  </div>
+
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <div class="wrap">
+    <div class="ce">Antes de cada ação, pergunte-se</div>
+    <blockquote>Isso faz a Be Solution entregar <span class="hl">mais rápido</span> e com <span class="hl">mais qualidade</span>?</blockquote>
+  </div>
+</div>
+
+<script>
+  function toggle(btn){
+    const acc = btn.parentElement; // .acc or .sub
+    const open = acc.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+  document.querySelectorAll('.acc-head, .sub-head').forEach(b=>{
+    b.addEventListener('click', ()=>toggle(b));
+  });
+  document.getElementById('expandAll').addEventListener('click', ()=>{
+    document.querySelectorAll('.acc, .sub').forEach(a=>{a.classList.add('open');const h=a.querySelector(':scope > .acc-head, :scope > .sub-head');if(h)h.setAttribute('aria-expanded','true');});
+  });
+  document.getElementById('collapseAll').addEventListener('click', ()=>{
+    document.querySelectorAll('.acc, .sub').forEach(a=>{a.classList.remove('open');const h=a.querySelector(':scope > .acc-head, :scope > .sub-head');if(h)h.setAttribute('aria-expanded','false');});
+  });
+</script>
+</body>
+</html>
